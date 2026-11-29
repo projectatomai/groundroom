@@ -1,0 +1,54 @@
+name: Groundroom
+options:
+  minimumXcodeGenVersion: 2.42.0
+settings:
+  base:
+    PRODUCT_NAME: Groundroom
+    PRODUCT_BUNDLE_IDENTIFIER: com.groundroom.prototype
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: Groundroom
+    SWIFT_VERSION: 5.0
+    CODE_SIGN_STYLE: Automatic
+targets:
+  GroundroomMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources: [Sources]
+    entitlements:
+      path: GroundroomMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+  GroundroomMobile:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Sources]
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  GroundroomVision:
+    type: application
+    platform: visionOS
+    deploymentTarget: "2.0"
+    sources: [Sources]
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "7"
+schemes:
+  GroundroomMac:
+    build:
+      targets:
+        GroundroomMac: all
+  GroundroomMobile:
+    build:
+      targets:
+        GroundroomMobile: all
+  GroundroomVision:
+    build:
+      targets:
+        GroundroomVision: all
